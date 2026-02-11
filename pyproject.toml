@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yaqd-synapseplus"
+version = "0.0.0"
+description = "Yaq daemon for the Horiba Synapse PLUS camera using EZSpec SDK"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Your Name", email = "you@example.com" }
+]
+dependencies = [
+  "yaqd-core>=2022.11.0",
+  "horiba-sdk>=0.2.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/your-org/yaqd-SynapsePlus"
+
+[project.entry-points."yaqd.daemon"]
+synapseplus = "yaqd_synapseplus.daemon:SynapsePlus"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

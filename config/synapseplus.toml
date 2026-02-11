@@ -1,0 +1,11 @@
+[synapseplus]
+port = 39400
+icl_ip = "127.0.0.1"
+icl_port = "25010"
+start_icl = true
+enable_binary_messages = true
+enable_logging = false
+device_index = -1
+serial_number = ""
+open_shutter = true
+async_timeout_s = 30
