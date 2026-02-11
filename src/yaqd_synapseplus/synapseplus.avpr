@@ -1,0 +1,737 @@
+{
+  "config": {
+    "async_timeout_s": {
+      "default": 30,
+      "type": "number"
+    },
+    "device_index": {
+      "default": -1,
+      "type": "int"
+    },
+    "enable_binary_messages": {
+      "default": true,
+      "type": "boolean"
+    },
+    "enable_logging": {
+      "default": false,
+      "type": "boolean"
+    },
+    "icl_ip": {
+      "default": "127.0.0.1",
+      "type": "string"
+    },
+    "icl_port": {
+      "default": "25010",
+      "type": "string"
+    },
+    "loop_at_startup": {
+      "default": false,
+      "type": "boolean"
+    },
+    "make": {
+      "default": null,
+      "origin": "has-daemon",
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "model": {
+      "default": null,
+      "origin": "has-daemon",
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "open_shutter": {
+      "default": true,
+      "type": "boolean"
+    },
+    "port": {
+      "doc": "TCP port for daemon to occupy.",
+      "origin": "is-daemon",
+      "type": "int"
+    },
+    "serial": {
+      "default": null,
+      "doc": "Serial number for the particular device represented by the daemon",
+      "origin": "has-daemon",
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "serial_number": {
+      "default": "",
+      "type": "string"
+    },
+    "start_icl": {
+      "default": true,
+      "type": "boolean"
+    }
+  },
+  "doc": "Yaq daemon for Horiba Synapse PLUS CCD camera using horiba_sdk",
+  "installation": {
+    "PyPI": "https://pypi.org/project/yaqd-synapseplus"
+  },
+  "links": {
+    "bugtracker": "https://github.com/your-org/yaqd-SynapsePlus/issues",
+    "source": "https://github.com/your-org/yaqd-SynapsePlus"
+  },
+  "messages": {
+    "acquisition_abort": {
+      "doc": "Abort the current acquisition.",
+      "request": [],
+      "response": "null"
+    },
+    "acquisition_start": {
+      "doc": "Start an acquisition with optional shutter control.",
+      "request": [
+        {
+          "default": null,
+          "name": "open_shutter",
+          "type": [
+            "null",
+            "boolean"
+          ]
+        }
+      ],
+      "response": "null"
+    },
+    "busy": {
+      "doc": "Returns true if daemon is currently busy.",
+      "origin": "is-daemon",
+      "request": [],
+      "response": "boolean"
+    },
+    "get_acquisition_busy": {
+      "doc": "Check if an acquisition is currently in progress.",
+      "request": [],
+      "response": "boolean"
+    },
+    "get_acquisition_count": {
+      "doc": "Get the number of acquisitions to perform.",
+      "request": [],
+      "response": "int"
+    },
+    "get_acquisition_data": {
+      "doc": "Get the acquired data from the CCD.",
+      "request": [],
+      "response": {
+        "type": "map",
+        "values": [
+          "int",
+          "double",
+          "string",
+          {
+            "items": [
+              "int",
+              "double"
+            ],
+            "type": "array"
+          }
+        ]
+      }
+    },
+    "get_acquisition_data_size": {
+      "doc": "Get the size of the acquisition data buffer.",
+      "request": [],
+      "response": "int"
+    },
+    "get_acquisition_ready": {
+      "doc": "Check if the CCD is ready for acquisition.",
+      "request": [],
+      "response": "boolean"
+    },
+    "get_channel_names": {
+      "doc": "Get current channel names.",
+      "origin": "has-measure-trigger",
+      "request": [],
+      "response": {
+        "items": "string",
+        "type": "array"
+      }
+    },
+    "get_channel_shapes": {
+      "doc": "Get current channel shapes. If list is empty, channel is scalar.",
+      "origin": "has-measure-trigger",
+      "request": [],
+      "response": {
+        "type": "map",
+        "values": {
+          "items": "int",
+          "type": "array"
+        }
+      }
+    },
+    "get_channel_units": {
+      "doc": "Get current channel units.",
+      "origin": "has-measure-trigger",
+      "request": [],
+      "response": {
+        "type": "map",
+        "values": [
+          "null",
+          "string"
+        ]
+      }
+    },
+    "get_chip_size": {
+      "doc": "Get the CCD chip size (width and height in pixels).",
+      "request": [],
+      "response": {
+        "type": "map",
+        "values": "int"
+      }
+    },
+    "get_chip_temperature": {
+      "doc": "Get the CCD chip temperature in Celsius.",
+      "request": [],
+      "response": "double"
+    },
+    "get_clean_count": {
+      "doc": "Get the clean count and mode.",
+      "request": [],
+      "response": {
+        "type": "map",
+        "values": [
+          "int",
+          "string"
+        ]
+      }
+    },
+    "get_config": {
+      "doc": "Full configuration for the individual daemon as defined in the TOML file.\nThis includes defaults and shared settings not directly specified in the daemon-specific TOML table.\n",
+      "origin": "is-daemon",
+      "request": [],
+      "response": "string"
+    },
+    "get_config_filepath": {
+      "doc": "String representing the absolute filepath of the configuration file on the host machine.\n",
+      "origin": "is-daemon",
+      "request": [],
+      "response": "string"
+    },
+    "get_configuration": {
+      "doc": "Get the CCD configuration parameters.",
+      "request": [],
+      "response": {
+        "type": "map",
+        "values": [
+          "int",
+          "double",
+          "string",
+          "boolean"
+        ]
+      }
+    },
+    "get_em_gain": {
+      "doc": "Get the electron multiplying gain (EMCCD only).",
+      "request": [],
+      "response": "int"
+    },
+    "get_exposure_time": {
+      "doc": "Get the exposure time in milliseconds.",
+      "request": [],
+      "response": "int"
+    },
+    "get_fit_parameters": {
+      "doc": "Get the fit parameters for data processing.",
+      "request": [],
+      "response": {
+        "items": "int",
+        "type": "array"
+      }
+    },
+    "get_gain_token": {
+      "doc": "Get the current gain token.",
+      "request": [],
+      "response": "int"
+    },
+    "get_measured": {
+      "doc": "Returns map of channel_name to measured_value. Always returns additional key measurement_id.",
+      "origin": "has-measure-trigger",
+      "request": [],
+      "response": {
+        "type": "map",
+        "values": [
+          "int",
+          "double",
+          "ndarray"
+        ]
+      }
+    },
+    "get_measured_schemas": {
+      "doc": "Get schema of measured data from recent measurement.",
+      "origin": "has-measure-trigger",
+      "request": [],
+      "response": {
+        "type": "map",
+        "values": [
+          "null",
+          "string"
+        ]
+      }
+    },
+    "get_measurement_id": {
+      "doc": "Get current measurement_id. Clients are encouraged to watch for this to be updated before calling get_measured to get entire measurement.",
+      "origin": "has-measure-trigger",
+      "request": [],
+      "response": "int"
+    },
+    "get_parallel_speed": {
+      "doc": "Get the parallel readout speed token.",
+      "request": [],
+      "response": "int"
+    },
+    "get_signal_output": {
+      "doc": "Get the signal output configuration.",
+      "request": [],
+      "response": {
+        "type": "map",
+        "values": [
+          "boolean",
+          "int"
+        ]
+      }
+    },
+    "get_speed_token": {
+      "doc": "Get the current speed token (readout speed).",
+      "request": [],
+      "response": "int"
+    },
+    "get_state": {
+      "doc": "Get version of the running daemon",
+      "origin": "is-daemon",
+      "request": [],
+      "response": "string"
+    },
+    "get_timer_resolution": {
+      "doc": "Get the timer resolution.",
+      "request": [],
+      "response": "int"
+    },
+    "get_trigger_input": {
+      "doc": "Get the trigger input configuration.",
+      "request": [],
+      "response": {
+        "type": "map",
+        "values": [
+          "boolean",
+          "int"
+        ]
+      }
+    },
+    "get_x_axis_conversion_type": {
+      "doc": "Get the X-axis conversion type.",
+      "request": [],
+      "response": "int"
+    },
+    "id": {
+      "doc": "JSON object with information to identify the daemon, including name, kind, make, model, serial.\n",
+      "origin": "is-daemon",
+      "request": [],
+      "response": {
+        "type": "map",
+        "values": [
+          "null",
+          "string"
+        ]
+      }
+    },
+    "measure": {
+      "doc": "Initiate a measurement. Returns integer, measurement ID.",
+      "origin": "has-measure-trigger",
+      "request": [
+        {
+          "default": false,
+          "name": "loop",
+          "type": "boolean"
+        }
+      ],
+      "response": "int"
+    },
+    "range_mode_center_wavelengths": {
+      "doc": "Calculate center wavelengths for range mode scanning.",
+      "request": [
+        {
+          "name": "monochromator_index",
+          "type": "int"
+        },
+        {
+          "name": "start_wavelength",
+          "type": "double"
+        },
+        {
+          "name": "end_wavelength",
+          "type": "double"
+        },
+        {
+          "name": "pixel_overlap",
+          "type": "int"
+        }
+      ],
+      "response": {
+        "items": "double",
+        "type": "array"
+      }
+    },
+    "set_acquisition_count": {
+      "doc": "Set the number of acquisitions to perform.",
+      "request": [
+        {
+          "name": "count",
+          "type": "int"
+        }
+      ],
+      "response": "null"
+    },
+    "set_acquisition_format": {
+      "doc": "Set the acquisition format and number of ROIs.",
+      "request": [
+        {
+          "name": "number_of_rois",
+          "type": "int"
+        },
+        {
+          "name": "acquisition_format",
+          "type": [
+            "int",
+            "string"
+          ]
+        }
+      ],
+      "response": "null"
+    },
+    "set_center_wavelength": {
+      "doc": "Set the center wavelength for a monochromator.",
+      "request": [
+        {
+          "name": "mono_index",
+          "type": "double"
+        },
+        {
+          "name": "center_wavelength",
+          "type": "double"
+        }
+      ],
+      "response": "null"
+    },
+    "set_clean_count": {
+      "doc": "Set the clean count and mode.",
+      "request": [
+        {
+          "name": "count",
+          "type": "int"
+        },
+        {
+          "name": "mode",
+          "type": [
+            "int",
+            "string"
+          ]
+        }
+      ],
+      "response": "null"
+    },
+    "set_em_gain": {
+      "doc": "Set the electron multiplying gain (EMCCD only).",
+      "request": [
+        {
+          "name": "gain",
+          "type": "int"
+        }
+      ],
+      "response": "null"
+    },
+    "set_exposure_time": {
+      "doc": "Set the exposure time in milliseconds.",
+      "request": [
+        {
+          "name": "exposure_time",
+          "type": "int"
+        }
+      ],
+      "response": "null"
+    },
+    "set_fit_parameters": {
+      "doc": "Set the fit parameters for data processing.",
+      "request": [
+        {
+          "name": "fit_params",
+          "type": {
+            "items": "int",
+            "type": "array"
+          }
+        }
+      ],
+      "response": "null"
+    },
+    "set_gain": {
+      "doc": "Set the gain using a gain token.",
+      "request": [
+        {
+          "name": "gain_token",
+          "type": "int"
+        }
+      ],
+      "response": "null"
+    },
+    "set_parallel_speed": {
+      "doc": "Set the parallel readout speed token.",
+      "request": [
+        {
+          "name": "parallel_speed_token",
+          "type": "int"
+        }
+      ],
+      "response": "null"
+    },
+    "set_region_of_interest": {
+      "doc": "Set the region of interest (ROI) parameters.",
+      "request": [
+        {
+          "default": 1,
+          "name": "roi_index",
+          "type": "int"
+        },
+        {
+          "default": 0,
+          "name": "x_origin",
+          "type": "int"
+        },
+        {
+          "default": 0,
+          "name": "y_origin",
+          "type": "int"
+        },
+        {
+          "default": 1024,
+          "name": "x_size",
+          "type": "int"
+        },
+        {
+          "default": 256,
+          "name": "y_size",
+          "type": "int"
+        },
+        {
+          "default": 1,
+          "name": "x_bin",
+          "type": "int"
+        },
+        {
+          "default": 256,
+          "name": "y_bin",
+          "type": "int"
+        }
+      ],
+      "response": "null"
+    },
+    "set_signal_output": {
+      "doc": "Set the signal output configuration.",
+      "request": [
+        {
+          "name": "enabled",
+          "type": "boolean"
+        },
+        {
+          "name": "address",
+          "type": "int"
+        },
+        {
+          "name": "event",
+          "type": "int"
+        },
+        {
+          "name": "signal_type",
+          "type": "int"
+        }
+      ],
+      "response": "null"
+    },
+    "set_speed": {
+      "doc": "Set the readout speed using a speed token.",
+      "request": [
+        {
+          "name": "speed_token",
+          "type": "int"
+        }
+      ],
+      "response": "null"
+    },
+    "set_timer_resolution": {
+      "doc": "Set the timer resolution.",
+      "request": [
+        {
+          "name": "timer_resolution",
+          "type": [
+            "int",
+            "string"
+          ]
+        }
+      ],
+      "response": "null"
+    },
+    "set_trigger_input": {
+      "doc": "Set the trigger input configuration.",
+      "request": [
+        {
+          "name": "enabled",
+          "type": "boolean"
+        },
+        {
+          "name": "address",
+          "type": "int"
+        },
+        {
+          "name": "event",
+          "type": "int"
+        },
+        {
+          "name": "signal_type",
+          "type": "int"
+        }
+      ],
+      "response": "null"
+    },
+    "set_x_axis_conversion_type": {
+      "doc": "Set the X-axis conversion type.",
+      "request": [
+        {
+          "name": "conversion_type",
+          "type": [
+            "int",
+            "string"
+          ]
+        }
+      ],
+      "response": "null"
+    },
+    "shutdown": {
+      "doc": "Cleanly shutdown (or restart) daemon.",
+      "origin": "is-daemon",
+      "request": [
+        {
+          "default": false,
+          "name": "restart",
+          "type": "boolean"
+        }
+      ],
+      "response": "null"
+    },
+    "stop_looping": {
+      "doc": "Stop looping measurement.",
+      "origin": "has-measure-trigger",
+      "request": [],
+      "response": "null"
+    }
+  },
+  "protocol": "synapseplus",
+  "requires": [],
+  "state": {
+    "ccd_index": {
+      "default": -1,
+      "type": "int"
+    },
+    "channel_names": {
+      "default": [],
+      "items": "string",
+      "origin": "has-measure-trigger",
+      "type": "array"
+    },
+    "channel_shapes": {
+      "default": {},
+      "origin": "has-measure-trigger",
+      "type": "map",
+      "values": {
+        "items": "int",
+        "type": "array"
+      }
+    },
+    "channel_units": {
+      "default": {},
+      "origin": "has-measure-trigger",
+      "type": "map",
+      "values": [
+        "null",
+        "string"
+      ]
+    },
+    "chip_serial_number": {
+      "default": "",
+      "type": "string"
+    },
+    "connected": {
+      "default": false,
+      "type": "boolean"
+    },
+    "device_type": {
+      "default": "",
+      "type": "string"
+    },
+    "hw_limits": {
+      "default": [
+        -Infinity,
+        Infinity
+      ],
+      "doc": "Upper and lower hard limits. (Deprecated: use limits.)",
+      "items": "double",
+      "origin": "has-limits",
+      "type": "array"
+    },
+    "limits": {
+      "default": [
+        -Infinity,
+        Infinity
+      ],
+      "doc": "Configuration limits are strictly optional.",
+      "items": "double",
+      "origin": "has-limits",
+      "type": "array"
+    },
+    "measurement_id": {
+      "default": 0,
+      "doc": "The current measurement_id. Clients are encouraged to watch for this to be updated before calling get_measured to get entire measurement.",
+      "origin": "has-measure-trigger",
+      "type": "int"
+    },
+    "serial_number": {
+      "default": "",
+      "type": "string"
+    }
+  },
+  "traits": [
+    "has-measure-trigger",
+    "is-daemon"
+  ],
+  "types": [
+    {
+      "fields": [
+        {
+          "name": "shape",
+          "type": {
+            "items": "int",
+            "type": "array"
+          }
+        },
+        {
+          "name": "typestr",
+          "type": "string"
+        },
+        {
+          "name": "data",
+          "type": "bytes"
+        },
+        {
+          "name": "version",
+          "type": "int"
+        }
+      ],
+      "logicalType": "ndarray",
+      "name": "ndarray",
+      "type": "record"
+    }
+  ]
+}

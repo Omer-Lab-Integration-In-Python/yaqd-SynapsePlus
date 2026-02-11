@@ -21,10 +21,13 @@ dependencies = [
 Homepage = "https://github.com/your-org/yaqd-SynapsePlus"
 
 [project.entry-points."yaqd.daemon"]
-synapseplus = "yaqd_synapseplus.daemon:SynapsePlus"
+synapseplus = "yaqd_synapseplus._synapseplus:SynapsePlus"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+yaqd_synapseplus = ["*.avpr", "py.typed"]

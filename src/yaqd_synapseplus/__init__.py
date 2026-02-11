@@ -2,4 +2,4 @@
 
 __all__ = ["SynapsePlus"]
 
-from .daemon import SynapsePlus
+from ._synapseplus import SynapsePlus
